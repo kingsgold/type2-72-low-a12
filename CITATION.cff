@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, code certificates, Lean 4 formalization, or verification scripts, please cite this work."
+title: "Binary Doubly-Even Self-Dual [72, 36, 12] Codes with A_12 Down to 66 and Formalized Structural Obstructions"
+type: software
+authors:
+  - family-names: Li
+    given-names: Zining
+    affiliation: "Independent Researcher"
+version: "1.0.0"
+date-released: "2026-12-17"
+license: MIT
+repository-code: "https://github.com/kingsgold/type2-72-low-a12"
+keywords:
+  - self-dual codes
+  - doubly-even codes
+  - weight enumerator
+  - coding theory
+  - Lean 4
+  - formal verification

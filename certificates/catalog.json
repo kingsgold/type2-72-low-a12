@@ -1,0 +1,110 @@
+{
+  "codes": [
+    {
+      "id": "C01",
+      "file": "C01_A12_66.json",
+      "A12": 66,
+      "alpha": -4332,
+      "category": "sub_264"
+    },
+    {
+      "id": "C02",
+      "file": "C02_A12_78.json",
+      "A12": 78,
+      "alpha": -4320,
+      "category": "sub_264"
+    },
+    {
+      "id": "C03",
+      "file": "C03_A12_114.json",
+      "A12": 114,
+      "alpha": -4284,
+      "category": "sub_264"
+    },
+    {
+      "id": "C04",
+      "file": "C04_A12_126.json",
+      "A12": 126,
+      "alpha": -4272,
+      "category": "sub_264"
+    },
+    {
+      "id": "C05",
+      "file": "C05_A12_192.json",
+      "A12": 192,
+      "alpha": -4206,
+      "category": "sub_264"
+    },
+    {
+      "id": "C06",
+      "file": "C06_A12_198.json",
+      "A12": 198,
+      "alpha": -4200,
+      "category": "sub_264"
+    },
+    {
+      "id": "C07",
+      "file": "C07_A12_198.json",
+      "A12": 198,
+      "alpha": -4200,
+      "category": "sub_264"
+    },
+    {
+      "id": "C08",
+      "file": "C08_A12_222.json",
+      "A12": 222,
+      "alpha": -4176,
+      "category": "sub_264"
+    },
+    {
+      "id": "C09",
+      "file": "C09_A12_222.json",
+      "A12": 222,
+      "alpha": -4176,
+      "category": "sub_264"
+    },
+    {
+      "id": "C10",
+      "file": "C10_A12_246.json",
+      "A12": 246,
+      "alpha": -4152,
+      "category": "sub_264"
+    },
+    {
+      "id": "C11",
+      "file": "C11_A12_246.json",
+      "A12": 246,
+      "alpha": -4152,
+      "category": "sub_264"
+    },
+    {
+      "id": "C12",
+      "file": "C12_A12_246.json",
+      "A12": 246,
+      "alpha": -4152,
+      "category": "sub_264"
+    },
+    {
+      "id": "C13",
+      "file": "C13_A12_258.json",
+      "A12": 258,
+      "alpha": -4140,
+      "category": "sub_264"
+    },
+    {
+      "id": "C14",
+      "file": "C14_A12_258.json",
+      "A12": 258,
+      "alpha": -4140,
+      "category": "sub_264"
+    },
+    {
+      "id": "AS",
+      "file": "AS_A12_366_aut1.json",
+      "A12": 366,
+      "alpha": -4032,
+      "aut_order": 1,
+      "category": "asymmetric_aut1"
+    }
+  ]
+}

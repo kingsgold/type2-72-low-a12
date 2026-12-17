@@ -1,0 +1,12 @@
+.lake/
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.out
+*.toc
+scripts/enumerate72
+code72_publish_bundle.tar.gz
+PUBLISH_HANDOFF.md
+moments_pack/
+outreach/

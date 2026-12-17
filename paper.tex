@@ -1,0 +1,178 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\Aut}{\mathrm{Aut}}
+
+\title{Binary Doubly-Even Self-Dual $[72, 36, 12]$ Codes with $A_{12}$ Down to $66$ and Formalized Structural Obstructions}
+\author{Zining Li\\\small Independent Researcher}
+\date{December 17, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The existence of an extremal binary doubly-even (Type~II) self-dual $[72, 36, 16]$ code remains open since Sloane~(1973). By Gleason's theorem, every binary Type~II $[72, 36, 12]$ code has weight enumerator parameterized by a single integer $\alpha \equiv 0 \pmod{6}$ via $A_{12} = 4398 + \alpha$, where $\alpha = -4398$ ($A_{12}=0$) corresponds to the extremal $d=16$ target. Across publicly available peer-reviewed constructions, arXiv preprints, and online databases inspected prior to this work, the smallest constructed value is $A_{12} = 264$ ($\alpha = -4134$; T\"ufek\c{c}i and Y{\i}ld{\i}z, 2016; Dougherty et~al., 2019).
+
+We construct fourteen pairwise inequivalent binary Type~II $[72, 36, 12]$ codes strictly below $A_{12} = 264$, reducing the constructive frontier by $75\%$ to $A_{12} = 66$ ($\alpha = -4332$, $A_{16} = 249{,}057$), together with intermediate realizations at $A_{12} \in \{78, 114, 126, 192, 198, 222, 246, 258\}$ and a certified asymmetric code ($|\Aut(C)| = 1$) at $A_{12} = 366$ ($\alpha = -4032$). All fifteen codes are independently certified outside the search pipeline by dual complementary information-set enumeration across five distinct random column partitions and an independent $18+18$ meet-in-the-middle direct $A_{16}$ counter. Pairwise inequivalence is proved via exact weight-$12$ support intersection counts, and $|\Aut(C)| = 1$ at $A_{12}=366$ is proved via one-round partition refinement. In addition, $234$ explicit theorems ($88$ public, $146$ private) are formalized in Lean~4 (\texttt{v4.36.0}, zero \texttt{sorry}, standard axioms only), certifying Gleason expansions, the adjacent-extremal triad law $91A_2 + 13A_6 + A_{10} = 91$, odd-sum hitting-set obstructions, and Order-$5$/Order-$17$ fixed-code dichotomies.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A binary linear $[72, 36]$ code $C \subset \FF_2^{72}$ is \emph{doubly-even self-dual} (Type~II) if $C = C^\perp$ and $\mathrm{wt}(c) \equiv 0 \pmod{4}$ for every $c \in C$. By the Mallows--Sloane bound, the minimum Hamming distance satisfies $d(C) \le 4\lfloor 72/24\rfloor + 4 = 16$. Whether an extremal $[72, 36, 16]$ code exists is a long-standing open problem~\cite{sloane1973}; successive automorphism eliminations have constrained any hypothetical extremal code to have small or trivial automorphism group~\cite{bouyuklieva2006,feulner2012,borello2014,baek2026}.
+
+For binary Type~II $[72, 36, 12]$ codes ($A_4 = A_8 = 0$, $A_{12} > 0$), Gleason's theorem expresses the weight enumerator $W_{72}(y) = \sum_{j=0}^{18} A_{4j} y^{4j}$ in terms of $\psi_8(y) = 1 + 14y^4 + y^8$ and $\xi_{24}(y) = y^4(1 - y^4)^4$:
+\begin{equation}\label{eq:gleason}
+  W_{72}(y) = \psi_8^9 - 126\,\psi_8^6\,\xi_{24} + 3015\,\psi_8^3\,\xi_{24}^2 + \alpha\,\xi_{24}^3,
+  \qquad \alpha = A_{12} - 4398 \equiv 0 \pmod{6},
+\end{equation}
+giving $A_{16} = 197{,}073 - 12\alpha = 249{,}849 - 12A_{12}$ and $A_{20} = 18{,}396{,}972 + 66\alpha$. Lowering $A_{12}$ moves the constructive $d=12$ frontier directly toward the extremal point $A_{12}=0$ ($\alpha=-4398$). Prior published minimums include pure double-circulant $A_{12}=390$~\cite{gulliver2008}, order-$11$ classification $A_{12}=396$~\cite{yankov2015}, order-$17$ classification $A_{12}=306$~\cite{gurel2016}, matrix-ring constructions $A_{12}=294$~\cite{korban2024}, and the previous lowest verified public value $A_{12}=264$ ($\alpha=-4134$)~\cite{tufekci2016,dougherty2019}, also recorded across the master compilations of Korban~\cite{korban_db} and Roberts~\cite{roberts_db}. (One 2025 group-ring paper~\cite{yu2025} could not be audited in full due to paywall access; within all publicly inspectable constructions and databases verified here, $A_{12}=264$ is the smallest prior precedent.)
+
+\begin{remark}
+All new codes reported in this work have minimum distance $d = 12$, not $d = 16$, and $A_{12} = 66$ is a constructive upper frontier rather than a theoretical lower bound.
+\end{remark}
+
+\section{Constructed Frontier and Certified Invariants}\label{sec:results}
+
+Table~\ref{tab:codes} summarizes all fourteen pairwise inequivalent Type~II $[72, 36, 12]$ codes discovered below $A_{12}=264$ (\texttt{C01}--\texttt{C14}), together with the certified asymmetric code \texttt{AS} ($|\Aut(C)| = 1$, $A_{12}=366$). For each code, $N_j$ denotes the number of unordered pairs of distinct weight-$12$ codewords whose supports intersect in size $j \in \{0,2,4,6\}$, $\deg$ denotes the common coordinate degree across all $72$ coordinates (each weight-$12$ family forms a $1$-$(72, 12, \deg)$ design), and $\mathrm{rk}(W_{12})$ is the $\FF_2$-rank of the linear span of weight-$12$ codewords.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Fourteen pairwise inequivalent Type~II $[72, 36, 12]$ codes with $A_{12} < 264$ and the certified $|\Aut(C)|=1$ frontier \texttt{AS}. All entries satisfy $A_4 = A_8 = 0$ and MacWilliams self-duality across all $73$ coefficients.}
+\label{tab:codes}
+\begin{tabular}{l r r r r r r r r r}
+\toprule
+ID & $A_{12}$ & $\alpha$ & $A_{16}$ (direct) & $N_0$ & $N_2$ & $N_4$ & $N_6$ & $\deg$ & $\mathrm{rk}(W_{12})$ \\
+\midrule
+\texttt{C01} &  $66$ & $-4332$ & $249{,}057$ &   $735$ &    $930$ &   $390$ &  $90$ & $11$ & $23$ \\
+\texttt{C02} &  $78$ & $-4320$ & $248{,}913$ &   $879$ &  $1{,}548$ &   $468$ & $108$ & $13$ & $24$ \\
+\texttt{C03} & $114$ & $-4284$ & $248{,}481$ & $2{,}121$ &  $2{,}736$ & $1{,}332$ & $252$ & $19$ & $36$ \\
+\texttt{C04} & $126$ & $-4272$ & $248{,}337$ & $2{,}325$ &  $3{,}720$ & $1{,}650$ & $180$ & $21$ & $34$ \\
+\texttt{C05} & $192$ & $-4206$ & $247{,}545$ & $3{,}000$ & $12{,}816$ & $2{,}520$ &   $0$ & $32$ & $36$ \\
+\texttt{C06} & $198$ & $-4200$ & $247{,}473$ & $4{,}299$ & $11{,}508$ & $3{,}588$ & $108$ & $33$ & $36$ \\
+\texttt{C07} & $198$ & $-4200$ & $247{,}473$ & $4{,}779$ & $10{,}668$ & $3{,}828$ & $228$ & $33$ & $36$ \\
+\texttt{C08} & $222$ & $-4176$ & $247{,}185$ & $4{,}659$ & $15{,}804$ & $4{,}032$ &  $36$ & $37$ & $36$ \\
+\texttt{C09} & $222$ & $-4176$ & $247{,}185$ & $5{,}277$ & $14{,}676$ & $4{,}434$ & $144$ & $37$ & $36$ \\
+\texttt{C10} & $246$ & $-4152$ & $246{,}897$ & $5{,}757$ & $19{,}452$ & $4{,}710$ & $216$ & $41$ & $36$ \\
+\texttt{C11} & $246$ & $-4152$ & $246{,}897$ & $5{,}750$ & $19{,}325$ & $4{,}985$ &  $75$ & $41$ & $36$ \\
+\texttt{C12} & $246$ & $-4152$ & $246{,}897$ & $6{,}050$ & $18{,}725$ & $5{,}285$ &  $75$ & $41$ & $36$ \\
+\texttt{C13} & $258$ & $-4140$ & $246{,}753$ & $7{,}485$ & $19{,}548$ & $5{,}400$ & $720$ & $43$ & $36$ \\
+\texttt{C14} & $258$ & $-4140$ & $246{,}753$ & $7{,}179$ & $20{,}028$ & $5{,}358$ & $588$ & $43$ & $36$ \\
+\midrule
+\texttt{AS}  & $366$ & $-4032$ & $245{,}457$ & $12{,}407$ & $42{,}947$ & $11{,}390$ & $51$ & $61$ & $36$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Among the $\binom{14}{2} = 91$ pairs of \texttt{C01}--\texttt{C14}, $85$ are immediately separated by $A_{12}$, and the remaining $6$ equal-$A_{12}$ pairs are separated by their weight-$12$ support intersection counts $N_0$ alone: $(4299, 4779)$ at $A_{12}=198$, $(4659, 5277)$ at $A_{12}=222$, $(5757, 5750, 6050)$ at $A_{12}=246$, and $(7485, 7179)$ at $A_{12}=258$. Since coordinate permutations preserve weight-$12$ intersections, all $14$ codes are pairwise inequivalent.
+
+\subsection*{Explicit Generator Matrix for \texttt{C01} ($A_{12}=66$)}
+
+Each of the $36$ rows below is a $72$-bit string encoded as $18$ hexadecimal digits (most significant bit first per nibble, reading left to right as coordinates $1,\dots,72$). Full $72$-bit generator matrices for all $15$ codes and the $66$ explicit weight-$12$ codewords of \texttt{C01} are archived in the companion repository.
+
+\begin{center}
+\ttfamily\small
+\begin{tabular}{rl rl rl}
+ 1:& 800000000F3F3E39CA & 13:& 080200000A87F2AF80 & 25:& 0000002002ED4AC70F \\
+ 2:& 400000000E7FC244C5 & 14:& 000100000AE69AC175 & 26:& 0000001009AF969FBA \\
+ 3:& 1000000009B2ADC966 & 15:& 20008000050D20B0EA & 27:& 000000080C3D6CCD86 \\
+ 4:& 0C00000005CE80514A & 16:& 0000400009DF66A1FB & 28:& 080000040EC2402752 \\
+ 5:& 0A0000000EAECE2889 & 17:& 000020000ECEDF5746 & 29:& 0800000200974A3A28 \\
+ 6:& 090000000E9C5BEBB8 & 18:& 0000100003EAEB0467 & 30:& 0000000102EB3C8D36 \\
+ 7:& 008000000C7BCFAB9A & 19:& 08000800029EE3D88A & 31:& 000000008A7F84CB2C \\
+ 8:& 084000000D00C944DA & 20:& 20000400099341B0B0 & 32:& 08000000448444658F \\
+ 9:& 002000000D6A37ED7A & 21:& 000002000A3BE43C66 & 33:& 000000002BBA677BB2 \\
+10:& 081000000D8DFB3CAA & 22:& 0000010008B4EA7547 & 34:& 0000000016D5FDDE61 \\
+11:& 20080000095D401352 & 23:& 2000008005FE338384 & 35:& 2F5608064EC59B6E3F \\
+12:& 08040000074C186590 & 24:& 2000004008C27011EA & 36:& 080884C00DB424FD48 \\
+\end{tabular}
+\end{center}
+
+\section{Construction Pipeline and Search Methods}\label{sec:methods}
+
+The codes in Table~\ref{tab:codes} arose by combining three complementary search mechanisms:
+\begin{enumerate}
+  \item \textbf{Symmetric bilinear lifts from all $41$ extremal $[36, 18, 8]$ codes}: Every extremal $[36, 18, 8]$ self-dual code $B$ yields Type~II $[72, 36]$ codes via systematic generator lifts $[I_{36} \mid A]$ / symmetric bilinear forms $S = S^T$ satisfying the doubling conditions of Harada--Munemasa~\cite{harada_sd2} and G\"urel--Yankov~\cite{gurel2016}. Searching the $154$-bit symmetric space over all $41$ base equivalence classes produced \texttt{C06}, \texttt{C07} ($A_{12}=198$), \texttt{C13}, \texttt{C14} ($A_{12}=258$), and the seed \texttt{C05} ($A_{12}=192$).
+  \item \textbf{Non-abelian order-$36$ group rings}: Index-$2$ autocorrelation bucketing across non-abelian group rings of order $36$ uncovered $\FF_2[A_4 \times C_3]$ realizations including \texttt{C03} ($A_{12}=114$) and $D_{18}$ realizations at $A_{12}=312$.
+  \item \textbf{GPU bitboard multi-hop neighborhood search and $O^+(2k,2)$ relinking}: A custom CUDA bitboard evaluator ($38.5\times 10^6$ exact $A_{12}$ counts and $2.97\times 10^8$ $d\ge 12$ evaluations) executed multi-hop Type~II neighbor walks ($k \le 3$) and codimension-$1/2/3$ hyperplane sweeps from the $41$ base lifts and \texttt{C05} ($A_{12}=192$), yielding \texttt{C01} ($A_{12}=66$), \texttt{C02} ($A_{12}=78$), \texttt{C04} ($A_{12}=126$), \texttt{C08}--\texttt{C12}, and, via SAT-guided $O^+(2k,2)$ path relinking, the asymmetric frontier \texttt{AS} ($A_{12}=366$).
+\end{enumerate}
+
+\section{Independent Verification and Trivial Automorphism Proof}\label{sec:verify}
+
+Verification in \texttt{verify\_all.py} is completely decoupled from the search pipeline:
+\begin{itemize}
+  \item \textbf{Dual complementary information sets (5 random trials per code)}: Because $G = [I_{36} \mid B]$ for any self-dual $[72, 36]$ code satisfies $BB^T = I_{36}$ over $\FF_2$, the complement $I_2 = \{0,\dots,71\} \setminus I_1$ of any information set $I_1$ is again an information set. Any codeword of weight $\le 12$ has weight $\le 6$ in $I_1$ or in $I_2$. For each of the $15$ codes, five distinct random column permutations produce five disjoint pairs $(I_1, I_2)$; enumerating all $\sum_{j=1}^6 \binom{36}{j} = 2{,}391{,}495$ non-empty subsets per side without prefix pruning recovers identical sets of weight-$\le 12$ codewords across all five trials, with $A_4 = A_8 = 0$.
+  \item \textbf{Independent $18+18$ direct $A_{16}$ counter}: Splitting each half into $18+18$ bits and tabulating all $2^{18}$ images by weight enumerates $40{,}999{,}515$ candidates per side for total weight $\le 16$, directly reproducing $A_{16} = 249{,}849 - 12A_{12}$ across all $15$ codes without invoking Gleason's formula. All $73$ MacWilliams identities are checked directly for every code.
+  \item \textbf{Certified trivial automorphism group for \texttt{AS}}: Taking the $366$ weight-$12$ supports of \texttt{AS} as blocks, every coordinate has degree $61$, yet one round of exact integer partition refinement on the $72 \times 72$ co-incidence matrix $M_{ij}$ splits $\{1,\dots,72\}$ into $72$ distinct singleton classes (equivalently, the $72$ sorted co-occurrence histograms are pairwise distinct). Thus $|\Aut(\texttt{AS})| = 1$ with zero search branching.
+\end{itemize}
+
+\section{Lean 4 Formalization Scope}\label{sec:lean}
+
+The companion Lean~4 (\texttt{v4.36.0}) package (\texttt{lean/Code72/}) formalizes $234$ explicit theorems ($88$ public, $146$ private) across three modules with zero \texttt{sorry}, zero \texttt{native\_decide}, and only Lean's standard axioms $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, verified via \texttt{lake build} and \texttt{leanchecker -v Code72}:
+\begin{itemize}
+  \item \texttt{TriadAndHitting.lean}: Polynomial weight-enumerator algebra, Type~I $[72, 36, 16]$ non-existence ($15B_8 + 2B_{12} = -663$), the adjacent-extremal triad law $91A_2 + 13A_6 + A_{10} = 91$, and $k=1$ odd-sum / $k=2$ Fano hitting-set obstructions on $\FF_2^{36}$.
+  \item \texttt{GleasonAndOrder5.lean}: Type~II length-$72$ Gleason coefficient identities, $[36, 18, 8]$ shadow dichotomy $64B_2 = A_8 - 225$, concrete $D_{16}^+$, $E_8 \oplus E_8$, and $E_8$ certificates, and exact Order-$5$ ($c=14, f=2$) and Order-$17$ ($E_8$ fixed-point) lifting dichotomies.
+  \item \texttt{WorldRecord78AndShadowBridge.lean}: Specialized Gleason points ($A_{12} \in \{66, 78, 114, 126, 192, 366, 372\}$), $1$-$(72, 12, r)$ double counting, general odd-cardinality dependent-set $k=1$ obstructions (including $9$-word nonagons), and $O^+(2k,2)$ / Type~I Gleason-shadow bridge identities.
+\end{itemize}
+We state explicitly that the Lean modules formalize polynomial identities and conditional algebraic/combinatorial obstructions; the concrete $36 \times 72$ generator matrices in Table~\ref{tab:codes} are certified by the independent dual-path C++20/Python suite \texttt{verify\_all.py} rather than inside Lean.
+
+\begin{thebibliography}{99}
+\bibitem{sloane1973}
+N.~J.~A.~Sloane, ``Is there a $(72, 36)$ $d=16$ self-dual code?,'' \emph{IEEE Trans.\ Inf.\ Theory}, vol.~19, no.~2, p.~251, 1973.
+
+\bibitem{bouyuklieva2006}
+S.~Bouyuklieva, E.~A.~O'Brien, and W.~Willems, ``The automorphism group of a binary self-dual doubly even $[72, 36, 16]$ code is solvable,'' \emph{IEEE Trans.\ Inf.\ Theory}, vol.~52, no.~9, pp.~4244--4248, 2006.
+
+\bibitem{gulliver2008}
+T.~A.~Gulliver and M.~Harada, ``On double circulant doubly even self-dual $[72,36,12]$ codes and their neighbors,'' \emph{Australas.\ J.\ Combin.}, vol.~40, pp.~137--144, 2008.
+
+\bibitem{feulner2012}
+T.~Feulner and G.~Nebe, ``The automorphism group of an extremal $[72,36,16]$ code does not contain $Z_7$, $Z_3 \times Z_3$, or $D_{10}$,'' \emph{IEEE Trans.\ Inf.\ Theory}, vol.~58, no.~11, pp.~6916--6924, 2012.
+
+\bibitem{borello2014}
+M.~Borello, ``The automorphism group of a self-dual $[72,36,16]$ binary code does not contain elements of order 6,'' \emph{Finite Fields Appl.}, vol.~26, pp.~97--105, 2014.
+
+\bibitem{yankov2015}
+N.~Yankov, M.~H.~Lee, M.~G\"urel, and M.~Ivanova, ``Self-dual codes with an automorphism of order 11,'' \emph{IEEE Trans.\ Inf.\ Theory}, vol.~61, no.~3, pp.~1188--1193, 2015.
+
+\bibitem{gurel2016}
+M.~G\"urel and N.~Yankov, ``Self-dual codes with an automorphism of order 17,'' \emph{Math.\ Commun.}, vol.~21, no.~1, pp.~97--107, 2016.
+
+\bibitem{tufekci2016}
+N.~T\"ufek\c{c}i and B.~Y{\i}ld{\i}z, ``On codes over $\mathcal{R}_{k,m}$ and constructions for new binary self-dual codes,'' \emph{Math.\ Slovaca}, vol.~66, no.~6, pp.~1511--1526, 2016, \href{https://doi.org/10.1515/ms-2016-0240}{doi:10.1515/ms-2016-0240}.
+
+\bibitem{dougherty2019}
+S.~T.~Dougherty, J.~Gildea, A.~Kaya, A.~Korban, A.~Tylyshchak, and B.~Y{\i}ld{\i}z, ``Bordered constructions of self-dual codes from group rings and new extremal binary self-dual codes,'' \emph{Finite Fields Appl.}, vol.~57, pp.~108--127, 2019, \href{https://doi.org/10.1016/j.ffa.2019.02.004}{doi:10.1016/j.ffa.2019.02.004}.
+
+\bibitem{korban2024}
+A.~Korban, S.~\c{S}ahinkaya, and D.~\"Ust\"un, ``New extremal binary self-dual codes from $M_3(\mathbb{F}_2)G$ group matrix rings,'' \emph{Adv.\ Math.\ Commun.}, vol.~18, no.~2, pp.~508--527, 2024, \href{https://doi.org/10.3934/amc.2022098}{doi:10.3934/amc.2022098}.
+
+\bibitem{yu2025}
+C.~Yu, S.~Zhu, and T.~Wu, ``New binary $[72, 36, 12]$ self-dual codes from group rings and skew group rings,'' \emph{Comput.\ Appl.\ Math.}, vol.~44, p.~113, 2025, \href{https://doi.org/10.1007/s40314-024-03056-z}{doi:10.1007/s40314-024-03056-z}.
+
+\bibitem{baek2026}
+J.~Baek and H.~J.~Kim, ``Automorphisms of putative extremal $[72,36,16]$ codes,'' arXiv preprint \href{https://arxiv.org/abs/2612.10610}{arXiv:2612.10610}, 2026.
+
+\bibitem{harada_sd2}
+M.~Harada and A.~Munemasa, ``Database of Self-Dual Codes,'' \url{https://www.math.is.tohoku.ac.jp/~mharada/research/codes/sd2.htm}.
+
+\bibitem{korban_db}
+A.~Korban, ``Binary Self-Dual Codes Master Compilation,'' \url{https://sites.google.com/view/adriankorban/binary-self-dual-codes}.
+
+\bibitem{roberts_db}
+A.~M.~Roberts, ``Weight Enumerator Parameter Database: WEPD-II $[72,36,12]$,'' \url{https://amrcodes.netlify.app/wepd_ii_%5B72,36,12%5D}.
+\end{thebibliography}
+
+\end{document}
