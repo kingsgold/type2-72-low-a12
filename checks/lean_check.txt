@@ -1,9 +1,13 @@
-✔ [2/10] Built Code72.TriadAndHitting (10s)
-✔ [4/10] Built Code72.GleasonAndOrder5 (9.6s)
-✔ [6/10] Built Code72.WorldRecord78AndShadowBridge (4.1s)
-✔ [8/10] Built Code72 (392ms)
-Build completed successfully (10 jobs).
-ℹ [10/11] Built Code72.AxiomsCheck (332ms)
+✔ [2/18] Built Code72.TriadAndHitting (10s)
+✔ [4/18] Built Code72.GleasonAndOrder5 (9.5s)
+✔ [6/18] Built Code72.WorldRecord78AndShadowBridge (4.3s)
+✔ [8/18] Built Code72.SubcodeLagrangianAndC66 (4.2s)
+✔ [10/18] Built Code72.Order3HermitianAndAut4 (4.6s)
+✔ [12/18] Built Code72.FreeOrbitAndTwistedFourBlock (5.6s)
+✔ [14/18] Built Code72.GrandSynthesisAndIsolation (8.2s)
+✔ [16/18] Built Code72 (375ms)
+Build completed successfully (18 jobs).
+ℹ [18/19] Built Code72.AxiomsCheck (333ms)
 info: Code72/AxiomsCheck.lean:4:0: 'Code72.polyCoeff_add' depends on axioms: [propext]
 info: Code72/AxiomsCheck.lean:5:0: 'Code72.polyCoeff_scale' depends on axioms: [propext]
 info: Code72/AxiomsCheck.lean:6:0: 'Code72.shadow_mod4_divisible' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -72,9 +76,86 @@ info: Code72/AxiomsCheck.lean:72:0: 'Code72.nonagon_blocks_k1_neighbor_bv36' dep
 info: Code72/AxiomsCheck.lean:73:0: 'Code72.oplus_maximal_isotropic_extension_counts' depends on axioms: [propext, Quot.sound]
 info: Code72/AxiomsCheck.lean:74:0: 'Code72.shadow_triad_cardinality_and_w12_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Code72/AxiomsCheck.lean:75:0: 'Code72.typeI_d12_to_typeII_neighbors_gleason_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (11 jobs).
+info: Code72/AxiomsCheck.lean:78:0: 'Code72.d16_subcode_coset_w12_partition' depends on axioms: [propext, Quot.sound]
+info: Code72/AxiomsCheck.lean:79:0: 'Code72.d16_subcode_extension_coset_counts_k1_to_k5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Code72/AxiomsCheck.lean:80:0: 'Code72.d16_subcode_k_hitting_pigeonhole_bound' depends on axioms: [propext, Quot.sound]
+info: Code72/AxiomsCheck.lean:81:0: 'Code72.ogplus_chiral_lagrangian_split' depends on axioms: [propext, Quot.sound]
+info: Code72/AxiomsCheck.lean:82:0: 'Code72.ogplus_schubert_cell_strata_k1_to_k5' does not depend on any axioms
+info: Code72/AxiomsCheck.lean:83:0: 'Code72.triangle_survivor_parity_one_or_three' depends on axioms: [propext, Quot.sound]
+info: Code72/AxiomsCheck.lean:84:0: 'Code72.disjoint_triangles_k1_surviving_lower_bound_bv36' depends on axioms: [propext, Quot.sound]
+info: Code72/AxiomsCheck.lean:85:0: 'Code72.c66_hitting_and_w12_kernel_structure' depends on axioms: [propext, Quot.sound]
+info: Code72/AxiomsCheck.lean:86:0: 'Code72.gleason_typeII_72_r06_discovery_186' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Code72/AxiomsCheck.lean:87:0: 'Code72.c66_k1_twin_378_forces_typeI_sub12_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Code72/AxiomsCheck.lean:88:0: 'Code72.gleason_typeII_72_multiple_of_6_grid_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Code72/AxiomsCheck.lean:89:0: 'Code72.gleason_typeII_72_sub66_target_ladder_48_to_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Code72/AxiomsCheck.lean:90:0: 'Code72.gleason_typeII_72_sub66_target_ladder_18_to_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Code72/AxiomsCheck.lean:91:0: 'Code72.gleason_typeII_72_sub264_asymmetric_target_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Code72/AxiomsCheck.lean:92:0: 'Code72.asymmetric_orbit_free_a12_vs_aut_divisibility_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Code72/AxiomsCheck.lean:96:0: 'Code72.f2_c3_crt_isomorphism_and_trace_orthogonality' depends on axioms: [propext]
+info: Code72/AxiomsCheck.lean:97:0: 'Code72.order3_block_list_weight_coupling_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Code72/AxiomsCheck.lean:98:0: 'Code72.order3_typeII_doubly_even_parity_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Code72/AxiomsCheck.lean:99:0: 'Code72.order3_golay24_fixed_subcode_weight_floor_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Code72/AxiomsCheck.lean:100:0: 'Code72.order3_mixed_uv_weight_lower_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Code72/AxiomsCheck.lean:101:0: 'Code72.order3_golay24_hermitian_d8_octad_avoidance_criterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Code72/AxiomsCheck.lean:102:0: 'Code72.gleason_typeII_72_r07_discovery_234' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Code72/AxiomsCheck.lean:103:0: 'Code72.gleason_typeII_72_low_aut_symmetry_breaking_ladder_r08' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Code72/AxiomsCheck.lean:104:0: 'Code72.aut4_subcode_orbit_stabilizer_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Code72/AxiomsCheck.lean:105:0: 'Code72.aut12_subcode_orbit_stabilizer_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Code72/AxiomsCheck.lean:106:0: 'Code72.w12_even_overlap_necessity_in_typeII' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Code72/AxiomsCheck.lean:107:0: 'Code72.c234_uniform_1_design_degree_39_and_pair_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Code72/AxiomsCheck.lean:108:0: 'Code72.w12_1_design_first_and_second_overlap_identities' depends on axioms: [propext, Quot.sound]
+info: Code72/AxiomsCheck.lean:109:0: 'Code72.c234_aut4_and_c66_and_as330_n0_n6_design_certificates' does not depend on any axioms
+info: Code72/AxiomsCheck.lean:110:0: 'Code72.cauchy_schwarz_degree_variance_zero_iff' depends on axioms: [propext, Quot.sound]
+info: Code72/AxiomsCheck.lean:111:0: 'Code72.oplus_12_2_k6_chiral_lagrangian_count_151470' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Code72/AxiomsCheck.lean:115:0: 'Code72.free_orbit_subcode_parent_aut_elimination' depends on axioms: [propext]
+info: Code72/AxiomsCheck.lean:116:0: 'Code72.involution_syndrome_filter_and_midpoint_fixed_bv36' depends on axioms: [propext, Quot.sound]
+info: Code72/AxiomsCheck.lean:117:0: 'Code72.aut2_c2_and_v4_free_orbit_quotient_independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Code72/AxiomsCheck.lean:118:0: 'Code72.s3_aut6_subcode_stabilizer_elimination_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Code72/AxiomsCheck.lean:119:0: 'Code72.two_hop_symmetry_breaking_cascade_aut6_aut4_to_aut1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Code72/AxiomsCheck.lean:120:0: 'Code72.f2_matrix_transpose_and_associativity_laws' depends on axioms: [propext, Quot.sound]
+info: Code72/AxiomsCheck.lean:121:0: 'Code72.orthogonal_twist_gram_invariance' depends on axioms: [propext, Quot.sound]
+info: Code72/AxiomsCheck.lean:122:0: 'Code72.twisted_four_block_self_duality_coupling' depends on axioms: [propext, Quot.sound]
+info: Code72/AxiomsCheck.lean:123:0: 'Code72.twisted_four_block_doubly_even_row_conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Code72/AxiomsCheck.lean:124:0: 'Code72.nonsymmetric_twist_breaks_order2_swap_involution' does not depend on any axioms
+info: Code72/AxiomsCheck.lean:125:0: 'Code72.gleason_typeII_72_r08_r09_frontier_174_228_240_270' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Code72/AxiomsCheck.lean:126:0: 'Code72.shadow_triad_k1_twin_identities_174_228_240_270' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Code72/AxiomsCheck.lean:127:0: 'Code72.w12_cauchy_schwarz_second_moment_lower_bound' depends on axioms: [propext, Quot.sound]
+info: Code72/AxiomsCheck.lean:128:0: 'Code72.moment_bounds_and_design_degrees_174_228_240_270' does not depend on any axioms
+info: Code72/AxiomsCheck.lean:129:0: 'Code72.r09_landmark_n0_n6_certificates_174_228_240_270' does not depend on any axioms
+info: Code72/AxiomsCheck.lean:132:0: 'Code72.prime_power_iterate_yields_prime_order_element' depends on axioms: [propext, Quot.sound]
+info: Code72/AxiomsCheck.lean:133:0: 'Code72.prime_order_subgroup_free_orbit_reduction' depends on axioms: [propext, Quot.sound]
+info: Code72/AxiomsCheck.lean:134:0: 'Code72.prime_order_aut5_dichotomy_and_24_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Code72/AxiomsCheck.lean:135:0: 'Code72.odd_order_aut15_zero_involution_stabilizer_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Code72/AxiomsCheck.lean:136:0: 'Code72.ultra_low_basins_aut20_aut36_aut60_aut100_prime_filter_law' depends on axioms: [propext, Quot.sound]
+info: Code72/AxiomsCheck.lean:137:0: 'Code72.order5_syndrome_filter_and_orbit_trace_fixed_bv36' depends on axioms: [propext, Quot.sound]
+info: Code72/AxiomsCheck.lean:138:0: 'Code72.rank36_twisted_four_block_full_gram_and_schur_complement' depends on axioms: [propext, Quot.sound]
+info: Code72/AxiomsCheck.lean:139:0: 'Code72.twisted_four_block_swap_involution_elimination_258_366' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Code72/AxiomsCheck.lean:140:0: 'Code72.cross_basin_geodesic_step_orthogonality_and_increment' depends on axioms: [propext, Quot.sound]
+info: Code72/AxiomsCheck.lean:141:0: 'Code72.oplus_k1_to_k6_grand_lagrangian_ladder' does not depend on any axioms
+info: Code72/AxiomsCheck.lean:142:0: 'Code72.k1_triangle_and_lambda_odd_witness_obstruction_bv36' depends on axioms: [propext, Quot.sound]
+info: Code72/AxiomsCheck.lean:143:0: 'Code72.flagship_12_frontier_k1_isolation_and_twin_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Code72/AxiomsCheck.lean:144:0: 'Code72.asymmetric_frontier_330_to_354_gleason_and_aut1_persistence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Code72/AxiomsCheck.lean:145:0: 'Code72.gleason_typeII_72_universal_a16_plus_12_a12_conservation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Code72/AxiomsCheck.lean:146:0: 'Code72.uniform_1_design_72_12_two_parameter_n0_n2_elimination' depends on axioms: [propext, Quot.sound]
+info: Code72/AxiomsCheck.lean:147:0: 'Code72.r01_to_r10_flagship_n0_n6_design_and_pool_synthesis' does not depend on any axioms
+Build completed successfully (19 jobs).
 replaying Code72
 replaying Code72.AxiomsCheck
+replaying Code72.GrandSynthesisAndIsolation
+replaying Code72.FreeOrbitAndTwistedFourBlock
+replaying Code72.Order3HermitianAndAut4
+replaying Code72.SubcodeLagrangianAndC66
 replaying Code72.WorldRecord78AndShadowBridge
 replaying Code72.GleasonAndOrder5
 replaying Code72.TriadAndHitting
+CODE72_LEAN_ALL_PASS

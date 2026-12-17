@@ -8,5 +8,7 @@ __pycache__/
 scripts/enumerate72
 code72_publish_bundle.tar.gz
 PUBLISH_HANDOFF.md
+PUBLISH_HANDOFF_v2.md
+code72_v2_publish_bundle.tar.gz
 moments_pack/
 outreach/

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone verification suite for Type II [72, 36, 12] low-A12 codes."""
+"""Standalone verification suite for Type II [72, 36, 12] low-A12 codes (v2.0.0)."""
 from __future__ import annotations
 
 import json
@@ -240,7 +240,7 @@ def verify_code(
     claim = int(entry["A12"])
     check(len(trials) == 5 and all(t["counts"] == [0, 0, claim] for t in trials), f"A12 mismatch on {entry['id']}")
     cert = certify_witnesses(reference, g, basis)
-    if entry["id"] == "C01":
+    if entry["id"] == "C001":
         verify_record66_file(cert, rows)
     inv = invariants(reference)
     direct = count16(bin_path, g)
@@ -251,6 +251,7 @@ def verify_code(
     summary = {
         "id": entry["id"],
         "file": entry["file"],
+        "tier": entry["tier"],
         "A12": claim,
         "alpha": coeffs[3],
         "A16": direct["counts"][3],
@@ -259,15 +260,15 @@ def verify_code(
         "degrees": inv["degrees"],
         "weight12_span_rank": len(triangular(list(reference))),
     }
-    if entry["id"] == "AS":
+    if entry["id"] == "AS330":
         def preserves(p):
             return all(reduce_vector(permute(r, p), basis)[0] == 0 for r in g)
         group = automorphisms(list(reference), 72, preserves)
-        check(group["code_aut"] == 1, "AS automorphism order is not 1")
+        check(group["code_aut"] == 1, "AS330 automorphism order is not 1")
         columns = [{s for s in cert if s[i] == "1"} for i in range(72)]
         profiles = [hist(len(c & d) for j, d in enumerate(columns) if i != j) for i, c in enumerate(columns)]
         ntypes = len({tuple(p.items()) for p in profiles})
-        check(ntypes == 72, "AS singleton partition refinement failed")
+        check(ntypes == 72, "AS330 singleton partition refinement failed")
         summary["aut_order"] = 1
         summary["unique_link_histograms"] = ntypes
     return summary, inv
@@ -302,7 +303,7 @@ def main() -> int:
             invs[entry["id"]] = inv
         check(len(partitions) == 5 * len(catalog), "partition count mismatch")
 
-        sub264_ids = [e["id"] for e in catalog if e["category"] == "sub_264"]
+        sub264_ids = [e["id"] for e in catalog if e["tier"] == "sub_264"]
         sep_counts: Counter[str] = Counter()
         for a, b in combinations(sub264_ids, 2):
             why = next((k for k in invs[a] if invs[a][k] != invs[b][k]), "unresolved")
@@ -310,9 +311,11 @@ def main() -> int:
             sep_counts[why] += 1
 
     report = {
+        "version": "2.0.0",
         "all_passed": True,
         "controls": ctrl,
         "total_codes_verified": len(results),
+        "sub_264_count": len(sub264_ids),
         "random_is_trials_per_code": 5,
         "sub264_pairs_separated": dict(sep_counts),
         "total_sub264_pairs": sum(sep_counts.values()),
@@ -320,8 +323,9 @@ def main() -> int:
     }
     (ROOT / "verification_report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(
-        f"VERIFIED_ALL_PASS codes={len(results)} pairs_separated={sum(sep_counts.values())} "
-        f"C01_A12={results[0]['A12']} AS_aut1={results[-1]['aut_order']}"
+        f"VERIFIED_ALL_PASS codes={len(results)} sub264={len(sub264_ids)} "
+        f"pairs_separated={sum(sep_counts.values())} min_A12={results[0]['A12']} "
+        f"asym_A12={results[-1]['A12']} asym_aut={results[-1]['aut_order']}"
     )
     return 0
 

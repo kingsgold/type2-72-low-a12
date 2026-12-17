@@ -1,3 +1,7 @@
 import Code72.TriadAndHitting
 import Code72.GleasonAndOrder5
 import Code72.WorldRecord78AndShadowBridge
+import Code72.SubcodeLagrangianAndC66
+import Code72.Order3HermitianAndAut4
+import Code72.FreeOrbitAndTwistedFourBlock
+import Code72.GrandSynthesisAndIsolation
