@@ -29,3 +29,8 @@ Optional Lean 4 kernel replay (Lean `v4.36.0`):
 cd lean
 lake clean && lake build && lake build Code72.AxiomsCheck && lake env leanchecker -v Code72
 ```
+
+## Release v3.0.0
+
+Type II [72,36,12] r11_pi + r12_codex (1,348 classes, 142 with A12<264). Added verified extension artifacts under `v3_update/` while preserving all earlier release files unchanged.
+See [`v3_update/README.md`](v3_update/README.md) for verification instructions and exact bounds.

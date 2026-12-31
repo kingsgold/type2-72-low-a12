@@ -1,0 +1,11 @@
+{
+ "retained": 2347,
+ "known_compared": 132,
+ "witnesses": [
+  "codes/c0000_w258.json",
+  "codes/c0001_w258.json",
+  "codes/c0002_w258.json",
+  "codes/c0003_w258.json",
+  "codes/c0004_w258.json"
+ ]
+}
