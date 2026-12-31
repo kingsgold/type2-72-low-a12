@@ -1,0 +1,261 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{url}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\wt}{\operatorname{wt}}
+\newtheorem{proposition}{Proposition}
+\title{A catalogue of 1,348 binary Type II $[72,36,12]$ codes}
+\author{Zining Li\\\small Independent Researcher}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+I give generator matrices for 1,348 pairwise inequivalent binary doubly
+even self-dual codes of length 72 and minimum distance 12. Of these, 142
+have fewer than 264 words of weight 12. The smallest count is 66, attained
+by two codes with automorphism groups of orders 600 and 100. Relative to a
+comparison set of 1,192 codes, the minimum falls from 246 to 186 at group
+order 10 and from 270 to 258 at order 144. Exact integer invariants separate
+all pairs. A C++ verifier enumerates the short words and computes the full
+permutation group orders. Lean checks auxiliary arithmetic lemmas, not the
+catalogue computation. The existence of a binary Type II $[72,36,16]$ code
+remains OPEN.
+\end{abstract}
+
+\section{The finite comparison}
+
+A binary Type II code is a subspace $C$ of $\mathbb F_2^n$ equal to its
+orthogonal complement for the dot product, in which every weight is a
+multiple of four. Write $A_{12}(C)$ for the number of words of weight 12.
+If $n=72$ and words of weights 4 and 8 are absent, then $A_{12}$ counts
+the words that prevent the minimum distance from reaching 16. Sloane asked
+whether a self-dual code with parameters $[72,36,16]$ exists
+\cite{sloane}. That question remains OPEN. Here every code has positive
+$A_{12}$.
+
+Two codes are equivalent if a permutation of the coordinates takes one to
+the other. The permutations taking $C$ to itself form $\Aut(C)$. The
+catalogue records the order of this group, not just the order of a subgroup
+used in a construction. For other constructions at distance 12, see Yu,
+Zhu and Wu \cite{yu}. I use 264 as a fixed reporting threshold. The
+comparisons below concern only the supplied matrices; they imply neither
+priority over other constructions nor a classification. I checked the
+bibliographic records cited here on December 31, 2026.
+
+\begin{proposition}\label{prop:main}
+The three blocks in Table~\ref{tab:blocks} give 1,348 distinct equivalence
+classes of Type II $[72,36,12]$ codes. Among the 142 classes with
+$A_{12}<264$, only \texttt{A001} and \texttt{A002} attain 66. Their group
+orders are 600 and 100, respectively.
+\end{proposition}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrr}
+\hline
+Block and identifiers & Classes & $A_{12}<264$ & Least $A_{12}$\\
+\hline
+A: \texttt{A001} to \texttt{A1192} & 1,192 & 130 & 66\\
+B: \texttt{B001} to \texttt{B151} & 151 & 7 & 186\\
+C: \texttt{C001} to \texttt{C005} & 5 & 5 & 258\\
+\hline
+\end{tabular}
+\caption{Disjoint blocks. Block A is the comparison set.}\label{tab:blocks}
+\end{table}
+
+\section{Reading and checking a matrix}
+
+Each record in \texttt{part1.txt}, \texttt{part2.txt} or \texttt{part3.txt}
+begins with an identifier and two proposed integers, $A_{12}$ and
+$|\Aut(C)|$. The next 36 rows specify a binary matrix $P$ of size
+$36\times36$. Read each string from left to right. The rows of
+$G=[I_{36}\mid P]$ generate the code. Neither proposed integer is needed
+to construct $G$.
+
+\paragraph{Self-duality and weights.}
+The identity block gives rank 36. The verifier checks that each row of
+$P$ has weight 3 modulo 4 and that distinct rows have dot product zero.
+Thus $PP^{\mathsf T}=I_{36}$ over $\mathbb F_2$. The row space of $G$ is
+self-orthogonal of half the ambient dimension, hence self-dual. Adding
+orthogonal binary words of weights divisible by four preserves that
+divisibility: the weight of their sum is the sum of the weights minus
+twice the size of their intersection, which is even. Induction on the
+number of summands proves that $C$ is Type II.
+
+\paragraph{Exhausting the short words.}
+A codeword has two descriptions,
+\[
+       (x,xP)=(yP^{\mathsf T},y),\qquad y=xP.
+\]
+Both halves of a nonzero word are nonzero because $P$ is invertible. If
+its weight is at most 12, one half has weight at most 6. Enumerate every
+nonempty subset of at most six coordinates of a half, once for $x$ and
+once for $y$, using the corresponding sums of rows of $P$ or
+$P^{\mathsf T}$. Summing $36!/(i!(36-i)!)$ over $1\leq i\leq6$ gives
+2,391,495 subsets per pass. Reject any nonzero word of weight below 12.
+Keep words of weight
+12 from both passes, except that the first pass owns every split of six
+and six. No other split can occur in both passes at weight 12. The
+resulting list $W$ therefore gives the exact $A_{12}=|W|$. Every record
+passes with $|W|>0$, so the minimum distance is 12.
+
+\section{Equivalence and group order}
+
+Identify each word in $W$ with its support. Distinct $S,T\in W$ have
+intersection size in $\{0,2,4,6\}$: orthogonality forces even size and
+$\wt(S+T)=24-2|S\cap T|\geq12$. For coordinates $i,j$ and $S\in W$ put
+\[
+  m_{ij}=|\{T\in W:i,j\in T\}|,\qquad
+  h_S(k)=|\{T\in W\setminus\{S\}: |S\cap T|=k\}|.
+\]
+In particular $m_{ii}$ is the degree of $i$. The program checks
+$6m_{ii}=|W|$ for each point of every matrix; the separation argument
+does not assume a general design theorem.
+
+\paragraph{A complete separation test for these records.}
+Use the following tuple as a key: $|W|$, the sorted list of individually
+sorted rows of $M=(m_{ij})$, and the sorted list of ordered quadruples
+$(h_S(0),h_S(2),h_S(4),h_S(6))$. Sorting retains multiplicities.
+A coordinate permutation permutes rows and columns of $M$ and relabels
+the supports without changing their intersections. Equivalent codes must
+therefore have the same key. The verifier compares the arrays as integers.
+All 1,348 keys differ. This separates $1348\cdot1347/2=907,878$ pairs,
+including $142\cdot141/2=10,011$ pairs below the threshold. Equal keys
+would not in general prove equivalence.
+
+\paragraph{Testing a prescribed partial map.}
+Computing code automorphisms is a separate problem \cite{leon}. The
+following search uses only necessary conditions until it has a full
+permutation to test. To ask whether a code map can send an ordered list
+of distinct points to another such list, assign corresponding points
+distinct matching colors and give all other points a common color. Color
+supports first by their ordered quadruples. Then repeat these steps:
+\begin{enumerate}
+\item Replace each support color by its former color together with the
+sorted list of colors of its points.
+\item Replace the color of $i$ by its former color together with the
+sorted list of pairs $(c_j,m_{ij})$ over all $j$ and the sorted list of
+new support colors through $i$. Here $c_j$ denotes the point color before
+this step.
+\end{enumerate}
+At each step number distinct tuples in lexicographic order. Any map
+respecting the prescribed points preserves corresponding colors by
+induction. A difference in point color multiplicities therefore rules
+out a map. Retaining the former color prevents merging; stop when neither
+partition splits further or all points are singletons.
+
+Before branching, sum the generator columns in each point cell over
+$\mathbb F_2$. A code equivalence takes a permuted generator matrix to
+the target generator matrix by an invertible change of row basis. Thus a
+linear relation among the source cell sums must hold among the matching
+target sums. Reduce the source sums by Gaussian elimination, applying the
+same additions to their target partners. A zero source sum paired with a
+nonzero target sum rules out the branch.
+
+When a point cell has several members, fix one source member and try
+every possible target in its matching cell. Append this pair to the
+prescribed lists and restart refinement. This procedure terminates since
+each branch prescribes another point. With singleton point colors there
+is only one candidate permutation. Check that the image of each row of
+$G$ lies in the target code by multiplying its left half by the target
+matrix $P$ and comparing the result to its right half. The spaces have
+equal dimension, so inclusion suffices. This test rules out permutations
+that preserve the supports but fail to preserve the code. It does not
+require $W$ to span the code.
+
+\paragraph{Counting by orbits.}
+Start with no prescribed points. At each stage choose a point $b$ in a
+smallest nonsingleton cell. Under the subgroup fixing all earlier points,
+the orbit of $b$ lies in this cell. Test each candidate image using the
+preceding procedure; the identity accounts for $b$ itself. The number
+of successful images is the index of the subgroup also fixing $b$.
+Continue with $b$ fixed. Once every point has its own color the remaining
+subgroup is trivial. Multiplying the indices gives the full order, even
+when a color cell contains more than one orbit.
+
+\section{Counts and verification scope}
+
+Table~\ref{tab:low} gives the distribution below 264. Block B contributes
+two classes at 186, one at 228, three at 246 and one at 258. All five
+classes in C have 258 minimum words. In identifier order, their group
+orders are 6, 12, 12, 12 and 144. Together with the distance and separation
+checks, these counts prove Proposition~\ref{prop:main} by finite computation.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrrrrrrr}
+\hline
+$A_{12}$ & 66 & 78 & 114 & 126 & 174 & 186 & 192 & 198\\
+Classes & 2 & 1 & 1 & 3 & 2 & 10 & 1 & 2\\
+\hline
+$A_{12}$ & 216 & 222 & 228 & 234 & 240 & 246 & 252 & 258\\
+Classes & 2 & 5 & 5 & 3 & 1 & 41 & 1 & 62\\
+\hline
+\end{tabular}
+\caption{All nonempty weight-count bins below 264.}\label{tab:low}
+\end{table}
+
+The lower endpoint changes in two group orders of interest. At order 10,
+\texttt{A037} has 246 minimum words and \texttt{B001} has 186. At order
+144, \texttt{A140} has 270 and \texttt{C005} has 258. Table~\ref{tab:aut}
+gives the minima over both sets. Of the 591 classes with odd group order,
+\texttt{A021} attains the minimum 216 at order~15. The 71 additions of
+order 5 in B increase the number of such classes from 9 to 80 without
+changing their minimum of 276.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrr}
+\hline
+$|\Aut(C)|$ & Classes in A, B, C combined & Minimum in A & Combined minimum\\
+\hline
+1   & 501 & 330 & 330\\
+5   & 80  & 276 & 276\\
+10  & 129 & 246 & 186\\
+15  & 7   & 216 & 216\\
+144 & 6   & 270 & 258\\
+\hline
+\end{tabular}
+\caption{Selected exact group orders. Each minimum refers to $A_{12}$.}\label{tab:aut}
+\end{table}
+
+\paragraph{Reproduction.}
+Run \texttt{env -i PATH="\$PATH" python3 -IB verify\_all.py} in the
+verification package with Python, a C++17 compiler and the Lean 4.36.0
+binaries on the path. The program rebuilds the verifier from source. It
+accepts a reversal of the right half of a matrix as a positive control.
+Six negative controls must fail: a bit flip, a weight-preserving change
+within one row, a missing row, an incorrect word count, an incorrect group
+order and a permuted duplicate. The duplicate exercises the equal-key
+branch, which the catalogue itself never needs.
+
+\paragraph{What Lean checks.}
+The nine modules contain 72 auxiliary arithmetic theorems. For example,
+suppose an action of order five on the minimum words has a unique fixed
+support, every other orbit has size five, and every coordinate has the
+same degree $r$. Then $A_{12}=1+5t$ for some $t$, while counting
+incidences gives $12A_{12}=72r$. Hence $A_{12}\equiv6\pmod{30}$.
+The arithmetic implication also occurs in \texttt{FixedSlice.necessary}
+under its explicit incidence hypotheses. The package checks these lemmas
+separately from the matrix computation. Neither the group search nor the
+classification of any family of codes has been formalized here.
+
+\begin{thebibliography}{9}
+\bibitem{sloane}
+N.~Sloane, Is there a $(72,36)$ $d=16$ self-dual code? (Corresp.),
+\emph{IEEE Transactions on Information Theory} \textbf{19} (1973), no.~2,
+251. \url{https://doi.org/10.1109/TIT.1973.1054975}.
+\bibitem{yu}
+Cong Yu, Shixin Zhu and Tingting Wu, New binary $[72,36,12]$ self-dual
+codes from group rings and skew group rings, \emph{Computational and
+Applied Mathematics} \textbf{44} (2025), no.~3, article 113.
+\url{https://doi.org/10.1007/s40314-024-03056-z}.
+\bibitem{leon}
+J.~Leon, Computing automorphism groups of error-correcting codes,
+\emph{IEEE Transactions on Information Theory} \textbf{28} (1982), no.~3,
+496--511. \url{https://doi.org/10.1109/TIT.1982.1056498}.
+\end{thebibliography}
+\end{document}
